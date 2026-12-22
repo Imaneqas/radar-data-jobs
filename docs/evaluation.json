@@ -1,0 +1,9 @@
+{
+  "dictionnaire": "9ce7d992991e",
+  "offres": 30,
+  "precision": 0.6433,
+  "rappel": 0.8578,
+  "f1": 0.7352,
+  "precision_outils": 0.8846,
+  "precision_methodes": 0.2712
+}

@@ -1,0 +1,5 @@
+[browser]
+gatherUsageStats = false
+
+[theme]
+chartCategoricalColors = ["#257de0", "#f47230", "#00b894"]

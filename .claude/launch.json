@@ -4,7 +4,7 @@
     {
       "name": "app",
       "runtimeExecutable": ".venv/Scripts/python.exe",
-      "runtimeArgs": ["-m", "streamlit", "run", "app/accueil.py", "--server.headless", "true", "--server.address", "localhost", "--server.port", "8501", "--browser.gatherUsageStats", "false"],
+      "runtimeArgs": ["-m", "streamlit", "run", "app/streamlit_app.py", "--server.headless", "true", "--server.address", "localhost", "--server.port", "8501", "--browser.gatherUsageStats", "false"],
       "port": 8501
     }
   ]

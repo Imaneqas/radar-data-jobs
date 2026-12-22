@@ -1,13 +1,13 @@
 """Compares the dictionary with the ads annotated by hand."""
 
-import hashlib
+import json
 import random
 from collections import Counter
 from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
 
-from radar.chargement import ROOT, read_config
+from radar.chargement import EVALUATION, ROOT, dictionary_fingerprint, read_config
 from radar.extraction.dictionnaire import Skill, find_skills, load_skills, recognize
 from radar.extraction.echantillon import FOLDER, read_annotations, read_sample
 
@@ -86,11 +86,6 @@ def read_reference(text: str, skills: list[Skill]) -> tuple[set[str], set[str]]:
     return known, unknown
 
 
-def fingerprint() -> str:
-    text = (ROOT / "config" / "competences.yaml").read_text(encoding="utf-8")
-    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:12]
-
-
 def evaluate(sample: list[dict], annotations: list[dict], skills: list[Skill]) -> dict[str, Score]:
     done = {row["offre_id"]: row for row in annotations if row["termine"] == "oui"}
     remaining = sum(ad["offre_id"] not in done for ad in sample)
@@ -110,7 +105,7 @@ def render(scores: dict[str, Score]) -> str:
         return ", ".join(f"{name} ({count})" for name, count in counter.most_common(10)) or "aucune"
 
     lines = [
-        f"Mesuré le {date.today():%d/%m/%Y}, dictionnaire `{fingerprint()}`.",
+        f"Mesuré le {date.today():%d/%m/%Y}, dictionnaire `{dictionary_fingerprint()}`.",
         "",
         "| Offres | Nombre | Précision | Rappel | F1 | Rappel hors compétences absentes |",
         "|---|---|---|---|---|---|",
@@ -132,9 +127,38 @@ def render(scores: dict[str, Score]) -> str:
     return "\n".join(lines)
 
 
+def precision_by_type(score: Score, found: Counter, methods: set[str]) -> dict[str, float]:
+    """Tools are named the same way everywhere, methods are not: one average would hide that."""
+    result = {}
+    for kind in ("outils", "methodes"):
+        names = [name for name in found if (name in methods) == (kind == "methodes")]
+        total = sum(found[name] for name in names)
+        result[kind] = ratio(total - sum(score.wrong[name] for name in names), total)
+    return result
+
+
 def write_report(folder: Path = FOLDER, report: Path = REPORT) -> str:
     skills = load_skills(read_config("competences"))
-    result = render(evaluate(read_sample(folder), read_annotations(folder), skills))
+    sample = read_sample(folder)
+    scores = evaluate(sample, read_annotations(folder), skills)
+    total = scores["Toutes"]
+    found = Counter(name for ad in sample for name in find_skills(ad["texte"], skills))
+    by_type = precision_by_type(total, found, set(read_config("libelles_en")["methodes"]))
+    result = render(scores) + (
+        f"\n- **Précision par type :** {by_type['outils']:.1%} sur les outils et langages, "
+        f"{by_type['methodes']:.1%} sur les méthodes et notions"
+    )
+    summary = {
+        "dictionnaire": dictionary_fingerprint(),
+        "offres": total.ads,
+        "precision": round(total.precision, 4),
+        "rappel": round(total.recall, 4),
+        "f1": round(total.f1, 4),
+        "precision_outils": round(by_type["outils"], 4),
+        "precision_methodes": round(by_type["methodes"], 4),
+    }
+    summary_path = report.with_name(EVALUATION.name)
+    summary_path.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8", newline="\n")
     text = report.read_text(encoding="utf-8")
     before, rest = text.split(START)
     after = rest.split(END)[1]

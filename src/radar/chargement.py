@@ -1,5 +1,6 @@
 """Loads collections into DuckDB and rebuilds the clean and analysis layers."""
 
+import hashlib
 import json
 from datetime import UTC, datetime
 from pathlib import Path
@@ -12,10 +13,17 @@ from radar.extraction.dictionnaire import find_skills, load_skills
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_DB = ROOT / "data" / "radar.duckdb"
+EVALUATION = ROOT / "docs" / "evaluation.json"
 
 
 def read_config(name: str) -> dict:
     return yaml.safe_load((ROOT / "config" / f"{name}.yaml").read_text(encoding="utf-8"))
+
+
+def dictionary_fingerprint() -> str:
+    """Changes with the dictionary, so a score is never shown for another version of it."""
+    text = (ROOT / "config" / "competences.yaml").read_text(encoding="utf-8")
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:12]
 
 
 def run_sql_file(connection: duckdb.DuckDBPyConnection, name: str) -> None:
@@ -81,12 +89,52 @@ def extract_skills(connection: duckdb.DuckDBPyConnection) -> None:
         connection.executemany("INSERT INTO offre_competence VALUES (?, ?, ?, ?)", rows)
 
 
+def load_labels(connection: duckdb.DuckDBPyConnection, labels: dict) -> None:
+    methods = set(labels["methodes"])
+    rows = [
+        (skill.name, labels["competences"].get(skill.name, skill.name), kind)
+        for skill in load_skills(read_config("competences"))
+        for kind in ["method" if skill.name in methods else "tool"]
+    ]
+    connection.execute(
+        "CREATE OR REPLACE TABLE ref_competence (competence VARCHAR, libelle VARCHAR, type VARCHAR)"
+    )
+    connection.executemany("INSERT INTO ref_competence VALUES (?, ?, ?)", rows)
+
+
+def load_evaluation(connection: duckdb.DuckDBPyConnection, path: Path = EVALUATION) -> None:
+    """The table stays empty when the score is missing or belongs to another dictionary."""
+    connection.execute(
+        "CREATE OR REPLACE TABLE analyse_evaluation "
+        "(offres INTEGER, precision_ DOUBLE, rappel DOUBLE, f1 DOUBLE, "
+        "precision_outils DOUBLE, precision_methodes DOUBLE)"
+    )
+    if not path.exists():
+        return
+    score = json.loads(path.read_text(encoding="utf-8"))
+    if score["dictionnaire"] == dictionary_fingerprint():
+        connection.execute(
+            "INSERT INTO analyse_evaluation VALUES (?, ?, ?, ?, ?, ?)",
+            [
+                score[name]
+                for name in (
+                    "offres",
+                    "precision",
+                    "rappel",
+                    "f1",
+                    "precision_outils",
+                    "precision_methodes",
+                )
+            ],
+        )
+
+
 def transform(connection: duckdb.DuckDBPyConnection) -> None:
     """Rebuilds everything after the raw layer, so a rule change applies to past data."""
-    jobs = read_config("metiers")
+    jobs, labels = read_config("metiers"), read_config("libelles_en")
     rules = [(0, None, None, pattern) for pattern in jobs["exclusions"]]
     rules += [
-        (rank, family["id"], family["libelle"], family["motif"])
+        (rank, family["id"], labels["metiers"][family["id"]], family["motif"])
         for rank, family in enumerate(jobs["familles"], start=1)
     ]
     connection.begin()
@@ -102,6 +150,8 @@ def transform(connection: duckdb.DuckDBPyConnection) -> None:
         )
         run_sql_file(connection, "02_propre.sql")
         extract_skills(connection)
+        load_labels(connection, labels)
+        load_evaluation(connection)
         run_sql_file(connection, "03_analyse.sql")
         connection.commit()
     except Exception:

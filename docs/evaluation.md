@@ -3,7 +3,7 @@
 ## Résultats
 
 <!-- scores : début -->
-Mesuré le 22/12/2026, dictionnaire `9ce7d992991e`.
+Mesuré le 23/12/2026, dictionnaire `9ce7d992991e`.
 
 | Offres | Nombre | Précision | Rappel | F1 | Rappel hors compétences absentes |
 |---|---|---|---|---|---|
@@ -14,7 +14,8 @@ Mesuré le 22/12/2026, dictionnaire `9ce7d992991e`.
 - **Intervalle à 95 % :** précision 58% à 71%, rappel 79% à 93%
 - **Trouvées à tort le plus souvent :** Machine learning (11), Visualisation et tableaux de bord (8), Qualité des données (7), Pipelines de données (7), Agile et Scrum (6), Gouvernance des données (5), CI/CD (5), Modélisation des données (5), MLOps (4), Entrepôt de données (4)
 - **Manquées le plus souvent :** C (1)
-- **Absentes du dictionnaire :** dynatrace (2), react (2), splunk (2), foundry (1), data integration (1), argocd (1), streamlit (1), hive (1), beam (1), jenkins (1)
+- **Absentes du dictionnaire :** splunk (2), dynatrace (2), react (2), foundry (1), data integration (1), argocd (1), streamlit (1), jenkins (1), beam (1), tekton (1)
+- **Précision par type :** 88.5% sur les outils et langages, 27.1% sur les méthodes et notions
 <!-- scores : fin -->
 
 ## Comment lire ce score
@@ -26,6 +27,8 @@ De vraies erreurs du dictionnaire existent aussi :
 - « MSc in Machine Learning, Computer Science, Statistics » compte un diplôme comme deux compétences (offre 25) ;
 - « enheten för Datastyrning », le nom d'un service, compte comme gouvernance des données (offre 14) ;
 - « SQL Server Analysis Services » compte SQL Server en plus de SSAS (offre 6).
+
+**Le score cache deux situations très différentes.** Les outils (Python, Azure) sont bien confirmés par l'annotation, les méthodes (qualité des données, CI/CD) beaucoup moins. Pour les méthodes, on ne sait pas séparer les oublis de l'annotation et les erreurs du dictionnaire. L'application le signale en haut de page.
 
 **Le rappel limité au dictionnaire est sans doute optimiste.** Une compétence oubliée à la fois par l'annotation et par le dictionnaire reste invisible.
 

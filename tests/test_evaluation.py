@@ -1,3 +1,4 @@
+from collections import Counter
 from pathlib import Path
 
 import pytest
@@ -136,3 +137,10 @@ def test_only_the_first_ads_are_to_annotate(folder, monkeypatch):
 
 def test_interval_surrounds_the_measure():
     assert evaluation.interval([(1, 2, 2)] * 10, 1) == "50% à 50%"
+
+
+def test_precision_is_split_between_tools_and_methods():
+    score = evaluation.Score()
+    score.add({"Python"}, set(), {"Python", "SQL", "Agile"})
+    result = evaluation.precision_by_type(score, Counter(["Python", "SQL", "Agile"]), {"Agile"})
+    assert result == {"outils": 0.5, "methodes": 0.0}

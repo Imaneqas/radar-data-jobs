@@ -1,0 +1,72 @@
+# Libellés anglais affichés par l'application. Séparés du dictionnaire, figé pendant l'évaluation.
+# Une compétence absente de cette liste garde son nom (« Python », « Azure »).
+competences:
+  Bases graphes: Graph databases
+  Bases vectorielles: Vector databases
+  Delta Lake et Iceberg: Delta Lake / Iceberg
+  Shell: Shell scripting
+  Grafana et Prometheus: Grafana / Prometheus
+  ETL et ELT: ETL / ELT
+  Pipelines de données: Data pipelines
+  Données en temps réel: Real-time data
+  Modélisation des données: Data modelling
+  Entrepôt de données: Data warehousing
+  Data lake et lakehouse: Data lake / lakehouse
+  Qualité des données: Data quality
+  Gouvernance des données: Data governance
+  API: APIs
+  SSAS et SSRS: SSAS / SSRS
+  Visualisation et tableaux de bord: Data visualisation / dashboards
+  Vision par ordinateur: Computer vision
+  Traitement du langage: Natural language processing
+  Statistique: Statistics
+  Séries temporelles et prévision: Time series / forecasting
+  Tests A/B: A/B testing
+  TensorFlow et Keras: TensorFlow / Keras
+  pandas et NumPy: pandas / NumPy
+  IA générative: Generative AI
+  LLM: LLMs
+  Agents IA: AI agents
+  LangChain et LlamaIndex: LangChain / LlamaIndex
+  Agile et Scrum: Agile / Scrum
+
+# Notions et méthodes. Tout le reste est un outil ou un langage.
+methodes:
+  - Infrastructure as code
+  - CI/CD
+  - DevOps
+  - ETL et ELT
+  - Pipelines de données
+  - Données en temps réel
+  - Modélisation des données
+  - Entrepôt de données
+  - Data lake et lakehouse
+  - Qualité des données
+  - Gouvernance des données
+  - API
+  - Visualisation et tableaux de bord
+  - Machine learning
+  - Deep learning
+  - Vision par ordinateur
+  - Traitement du langage
+  - Statistique
+  - Séries temporelles et prévision
+  - Tests A/B
+  - MLOps
+  - Gradient boosting
+  - IA générative
+  - LLM
+  - RAG
+  - Agents IA
+  - Prompt engineering
+  - Agile et Scrum
+
+metiers:
+  recherche: AI research and teaching
+  data_scientist: Data scientist
+  data_engineer: Data engineer
+  data_analyst: Data analyst
+  architecture: Data architecture and governance
+  ingenieur_ia: AI / ML engineer
+  bi: BI and analytics
+  autre_ia: Other AI roles

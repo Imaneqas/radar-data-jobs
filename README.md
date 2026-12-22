@@ -1,8 +1,12 @@
 # Radar Data Jobs Europe
 
-Which data and AI skills are in demand in Northern and Western Europe, and how do they differ from one country to another?
+Which data and AI skills are in demand in Sweden?
 
-**Status:** step 1. Swedish job ads are collected from JobTech and one view is available. Skills are extracted with a dictionary, evaluated on 30 hand-annotated ads (precision 64%, recall 86%; precision is likely underestimated, see the evaluation). Skill figures are not shown in the app yet.
+A Python pipeline that collects job ads from an open API, removes contact details, stores them with their history in DuckDB, extracts skills with a dictionary, and shows the results in Streamlit.
+
+**Status:** Sweden only (JobTech), runs locally. Other countries are planned.
+
+**How reliable is it?** Skill extraction was compared with 30 ads annotated by hand: precision 64%, recall 86%. Precision is 88% on tools but 27% on methods and concepts, so figures on methods are rough estimates. Precision is likely underestimated, see the [evaluation](docs/evaluation.md).
 
 ## Setup (Windows, PowerShell)
 
@@ -23,7 +27,7 @@ uv run radar collecte
 ```
 
 ```powershell
-uv run streamlit run app/accueil.py
+uv run streamlit run app/streamlit_app.py
 ```
 
 ## Development

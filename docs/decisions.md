@@ -132,3 +132,37 @@ Précision 64 %, rappel 86 %, F1 74 % sur 30 offres. L'annotation oublie des com
 ### Le dictionnaire n'est pas corrigé après le score
 
 On connaît certaines de ses erreurs (diplômes, noms de services, SSAS). Les corriger maintenant donnerait une version sans score valable. Il faudrait annoter de nouvelles offres de la réserve.
+
+## Étape 4 : application (23 décembre 2026)
+
+### La question porte sur la Suède
+
+Une seule source est branchée. Le titre annonce donc la Suède, et la comparaison entre pays devient une comparaison entre métiers. Elle pourra revenir si la Norvège est ajoutée.
+
+### Le seuil de 30 offres est écrit en SQL
+
+Une famille de métier ou une compétence sous 30 offres n'entre pas dans les tables de comparaison. L'application ne peut donc pas l'afficher par erreur. Trois familles passent le seuil : data engineer, ingénierie IA et BI.
+
+### L'application lit seulement des tables agrégées
+
+Tous les calculs sont dans `sql/03_analyse.sql`. Chaque chiffre affiché se retrouve avec une requête, et aucun texte d'annonce n'arrive dans la page.
+
+### Outils et méthodes sont distingués
+
+La précision mesurée est de 88 % sur les outils et de 27 % sur les méthodes. Un score moyen cacherait cet écart. L'application sépare donc les deux par la couleur et donne l'avertissement avant le premier graphique. Le découpage a été fait après le calcul du score, mais il ne change ni le dictionnaire ni le score global.
+
+### Les associations sont comparées à l'ensemble des offres
+
+SQL apparaît dans 55 % des offres qui citent Python, mais aussi dans 45 % de toutes les offres. Sans ce repère, on prendrait une compétence simplement fréquente pour une vraie association.
+
+### Les noms anglais sont dans un fichier à part
+
+`config/competences.yaml` est figé depuis l'évaluation. `config/libelles_en.yaml` traduit les noms à l'affichage sans toucher au dictionnaire ni à son empreinte.
+
+### Un score ne s'affiche que pour son dictionnaire
+
+`docs/evaluation.json` garde l'empreinte du dictionnaire évalué. Si le dictionnaire change, l'application retire le score au lieu d'afficher un chiffre périmé.
+
+### Des graphiques ECharts plutôt qu'Altair
+
+Streamlit 1.69 les recommande et les intègre déjà, donc sans nouvelle dépendance. Ils suivent le thème clair ou sombre.
