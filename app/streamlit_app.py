@@ -5,9 +5,9 @@ import duckdb
 import pandas as pd
 import streamlit as st
 
-from radar.chargement import DEFAULT_DB
-
-DB = Path(os.environ.get("RADAR_DB", DEFAULT_DB))
+# Local and online versions read the same public file, never the database that holds the ads.
+PUBLIC_DB = Path(__file__).resolve().parents[1] / "publication" / "radar_public.duckdb"
+DB = Path(os.environ.get("RADAR_DB", PUBLIC_DB))
 COUNTRY = "SE"
 ROW_HEIGHT = 26
 PERCENT = "%.0f%%"
@@ -58,7 +58,7 @@ st.set_page_config(page_title="Data and AI skills in Sweden", page_icon=":materi
 st.title("Which data and AI skills are in demand in Sweden?")
 
 if not DB.exists():
-    st.info("No data yet. Run `uv run radar collecte` in the terminal.")
+    st.info("No data yet. Run `uv run radar collecte`, then `uv run radar publie`.")
     st.stop()
 
 skills = query(

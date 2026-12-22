@@ -17,6 +17,9 @@ dist/
 *.duckdb
 *.duckdb.wal
 
+# Aggregated figures only, written by `radar publie`
+!publication/radar_public.duckdb
+
 # Streamlit agent skills: links to the local environment
 .agents/skills/developing-with-streamlit
 .claude/skills/developing-with-streamlit

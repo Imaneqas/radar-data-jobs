@@ -14,6 +14,7 @@ from radar.chargement import (
 )
 from radar.collecte import SOURCES, CollectionError
 from radar.extraction import echantillon, evaluation
+from radar.publication import PUBLIC_DB, NothingToPublish, publish
 
 
 def collect_all(connection, sources: list[str], client: httpx.Client) -> list[str]:
@@ -44,7 +45,17 @@ def main(argv: list[str] | None = None) -> int:
     commands.add_parser("transforme", help="reconstruit les tables sans appel réseau")
     commands.add_parser("echantillon", help="tire les offres à annoter, une seule fois")
     commands.add_parser("evaluation", help="calcule les scores une fois l'annotation finie")
+    commands.add_parser("publie", help="exporte les seuls chiffres agrégés vers publication/")
     args = parser.parse_args(argv)
+
+    if args.command == "publie":
+        try:
+            counts = publish(args.db)
+        except NothingToPublish as error:
+            print(f"Rien n'est exporté : {error}", file=sys.stderr)
+            return 1
+        print(f"{PUBLIC_DB} : {counts}")
+        return 0
 
     if args.command == "evaluation":
         try:

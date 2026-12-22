@@ -6,7 +6,7 @@ Chaque entrée répond à la question : « pourquoi ce choix ? »
 
 ### La racine du projet est le dossier `Cap_VIE`
 
-Le cahier des charges et `data/prive/` y étaient déjà. Un sous-dossier n'aurait rien apporté. Le dépôt GitHub pourra s'appeler `radar-data-jobs`, son nom ne dépend pas de celui du dossier.
+Les documents de travail y étaient déjà. Un sous-dossier n'aurait rien apporté. Le dépôt GitHub pourra s'appeler `radar-data-jobs`, son nom ne dépend pas de celui du dossier.
 
 ### `uv` gère Python et les dépendances
 
@@ -135,6 +135,8 @@ On connaît certaines de ses erreurs (diplômes, noms de services, SSAS). Les co
 
 ## Étape 4 : application (23 décembre 2026)
 
+Partie locale validée par Imane le 23 décembre 2026. La mise en ligne reste à faire.
+
 ### La question porte sur la Suède
 
 Une seule source est branchée. Le titre annonce donc la Suède, et la comparaison entre pays devient une comparaison entre métiers. Elle pourra revenir si la Norvège est ajoutée.
@@ -166,3 +168,11 @@ SQL apparaît dans 55 % des offres qui citent Python, mais aussi dans 45 % de to
 ### Des graphiques ECharts plutôt qu'Altair
 
 Streamlit 1.69 les recommande et les intègre déjà, donc sans nouvelle dépendance. Ils suivent le thème clair ou sombre.
+
+### La version publique lit un fichier à part
+
+`radar publie` copie six tables de chiffres dans `publication/radar_public.duckdb`. Les tables et les colonnes autorisées sont écrites une par une : une nouvelle donnée reste privée tant qu'on ne l'ajoute pas. La base complète contient le texte des annonces et ne quitte pas l'ordinateur.
+
+### L'application locale lit le même fichier que la version en ligne
+
+On voit ainsi exactement ce que verra un visiteur. En échange, il faut lancer `radar publie` après une collecte.

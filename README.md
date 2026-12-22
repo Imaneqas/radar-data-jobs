@@ -20,15 +20,23 @@ Open a new terminal in the project folder, then:
 uv sync
 ```
 
-Collect the ads (about one minute, no key needed), then open the app:
+The app opens with the published figures:
+
+```powershell
+uv run streamlit run app/streamlit_app.py
+```
+
+To refresh them, collect the ads (about one minute, no key needed), then export the aggregated figures:
 
 ```powershell
 uv run radar collecte
 ```
 
 ```powershell
-uv run streamlit run app/streamlit_app.py
+uv run radar publie
 ```
+
+The full database, with the text of the ads, stays in `data/` and is never committed. Only `publication/radar_public.duckdb` is.
 
 ## Development
 

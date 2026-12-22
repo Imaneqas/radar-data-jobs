@@ -24,7 +24,7 @@ Ce document résume des conditions d'utilisation, ce n'est pas un avis juridique
 - **Mention à afficher :** aucune exigée par CC0. Proposition : « Source : Arbetsförmedlingen / JobTech ».
 - **Données personnelles :** présentes. `application_contacts` contient nom, e-mail et téléphone, et `employer` a des champs `email` et `phone_number`. Sur 82 offres « data engineer », 23 ont un contact et 25 ont un e-mail **dans le texte de l'annonce**. Retirer les champs ne suffit pas : il faut aussi nettoyer le texte.
 - **À savoir :** `country_code` vaut `199` pour la Suède. Ce n'est pas un code ISO.
-- **Lien du cahier des charges :** `jobtechdev.se` ne répondait pas ce jour-là (nom de domaine non résolu). Les liens ci-dessus le remplacent.
+- **Lien d'origine :** `jobtechdev.se` ne répondait pas ce jour-là (nom de domaine non résolu). Les liens ci-dessus le remplacent.
 
 ### Historical Ads
 
