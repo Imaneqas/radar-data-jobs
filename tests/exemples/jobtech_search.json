@@ -1,0 +1,418 @@
+{
+  "total": {
+    "value": 3
+  },
+  "hits": [
+    {
+      "relevance": 0.48822186005149304,
+      "id": "90000001",
+      "external_id": "90000001",
+      "original_id": "90000001",
+      "label": [],
+      "webpage_url": "https://arbetsformedlingen.se/platsbanken/annonser/90000001",
+      "logo_url": null,
+      "headline": "Data Engineer till Exempelbolaget",
+      "application_deadline": "2027-01-14T23:59:59",
+      "number_of_vacancies": 1,
+      "description": {
+        "text": "Vi söker en kollega. Kontakta Anna Exempelsson på anna.exempelsson@example.com eller 070-123 45 67. Sista dag 2027-01-31.",
+        "text_formatted": "<p>Vi söker en kollega. Kontakta Anna Exempelsson på anna.exempelsson@example.com eller 070-123 45 67. Sista dag 2027-01-31.</p>",
+        "company_information": null,
+        "needs": null,
+        "requirements": null,
+        "conditions": null
+      },
+      "employment_type": {
+        "concept_id": "PFZr_Syz_cUq",
+        "label": "Vanlig anställning",
+        "legacy_ams_taxonomy_id": "1"
+      },
+      "salary_type": {
+        "concept_id": "oG8G_9cW_nRf",
+        "label": "Fast månads- vecko- eller timlön",
+        "legacy_ams_taxonomy_id": "1"
+      },
+      "salary_description": null,
+      "duration": {
+        "concept_id": "a7uU_j21_mkL",
+        "label": "Tills vidare",
+        "legacy_ams_taxonomy_id": "1"
+      },
+      "working_hours_type": {
+        "concept_id": "6YE1_gAC_R2G",
+        "label": "Heltid",
+        "legacy_ams_taxonomy_id": "1"
+      },
+      "scope_of_work": {
+        "min": 100,
+        "max": 100
+      },
+      "access": null,
+      "employer": {
+        "phone_number": "+46 8 123 456 78",
+        "email": "jobb@example.com",
+        "url": null,
+        "organization_number": "0000000000",
+        "name": "Exempelbolaget AB",
+        "workplace": "Exempelbolaget AB"
+      },
+      "application_details": {
+        "information": null,
+        "reference": null,
+        "email": "jobb@example.com",
+        "via_af": null,
+        "url": null,
+        "other": null
+      },
+      "experience_required": true,
+      "access_to_own_car": false,
+      "driving_license_required": false,
+      "driving_license": null,
+      "occupation": {
+        "concept_id": "ziUj_67V_Yk4",
+        "label": "Data scientist",
+        "legacy_ams_taxonomy_id": null
+      },
+      "occupation_group": {
+        "concept_id": "UXKZ_3zZ_ipB",
+        "label": "Systemanalytiker och IT-arkitekter m.fl.",
+        "legacy_ams_taxonomy_id": "2511"
+      },
+      "occupation_field": {
+        "concept_id": "apaJ_2ja_LuF",
+        "label": "Data/IT",
+        "legacy_ams_taxonomy_id": "3"
+      },
+      "workplace_model": {
+        "concept_id": null,
+        "label": null
+      },
+      "workplace_address": {
+        "municipality": "Stockholm",
+        "municipality_code": null,
+        "municipality_concept_id": null,
+        "region": null,
+        "region_code": null,
+        "region_concept_id": null,
+        "country": "Sverige",
+        "country_code": null,
+        "country_concept_id": null,
+        "street_address": null,
+        "postcode": null,
+        "city": null,
+        "coordinates": null
+      },
+      "workplace_addresses": [],
+      "must_have": {
+        "skills": [],
+        "languages": [],
+        "work_experiences": [],
+        "education": [],
+        "education_level": []
+      },
+      "nice_to_have": {
+        "skills": [],
+        "languages": [],
+        "work_experiences": [
+          {
+            "weight": 5,
+            "concept_id": "ziUj_67V_Yk4",
+            "label": "Data scientist",
+            "legacy_ams_taxonomy_id": null
+          }
+        ],
+        "education": [],
+        "education_level": []
+      },
+      "application_contacts": [
+        {
+          "name": "Anna Exempelsson",
+          "description": null,
+          "email": "anna.exempelsson@example.com",
+          "telephone": "070-123 45 67",
+          "contact_type": null
+        }
+      ],
+      "publication_date": "2026-12-18T08:44:08",
+      "last_publication_date": "2027-01-14T23:59:59",
+      "removed": false,
+      "removed_date": null,
+      "source_type": "VIA_JOBPOSTING",
+      "timestamp": 1797594851680
+    },
+    {
+      "relevance": 0.48822186005149304,
+      "id": "90000002",
+      "external_id": "90000002",
+      "original_id": "90000002",
+      "label": [],
+      "webpage_url": "https://arbetsformedlingen.se/platsbanken/annonser/90000002",
+      "logo_url": null,
+      "headline": "Dataanalytiker",
+      "application_deadline": "2027-01-14T23:59:59",
+      "number_of_vacancies": 1,
+      "description": {
+        "text": "Vi söker en kollega. Kontakta Anna Exempelsson på anna.exempelsson@example.com eller 070-123 45 67. Sista dag 2027-01-31.",
+        "text_formatted": "<p>Vi söker en kollega. Kontakta Anna Exempelsson på anna.exempelsson@example.com eller 070-123 45 67. Sista dag 2027-01-31.</p>",
+        "company_information": null,
+        "needs": null,
+        "requirements": null,
+        "conditions": null
+      },
+      "employment_type": {
+        "concept_id": "PFZr_Syz_cUq",
+        "label": "Vanlig anställning",
+        "legacy_ams_taxonomy_id": "1"
+      },
+      "salary_type": {
+        "concept_id": "oG8G_9cW_nRf",
+        "label": "Fast månads- vecko- eller timlön",
+        "legacy_ams_taxonomy_id": "1"
+      },
+      "salary_description": null,
+      "duration": {
+        "concept_id": "a7uU_j21_mkL",
+        "label": "Tills vidare",
+        "legacy_ams_taxonomy_id": "1"
+      },
+      "working_hours_type": {
+        "concept_id": "6YE1_gAC_R2G",
+        "label": "Heltid",
+        "legacy_ams_taxonomy_id": "1"
+      },
+      "scope_of_work": {
+        "min": 100,
+        "max": 100
+      },
+      "access": null,
+      "employer": {
+        "phone_number": "+46 8 123 456 78",
+        "email": "jobb@example.com",
+        "url": null,
+        "organization_number": "0000000000",
+        "name": "Exempel kommun",
+        "workplace": "Exempel kommun"
+      },
+      "application_details": {
+        "information": null,
+        "reference": null,
+        "email": "jobb@example.com",
+        "via_af": null,
+        "url": null,
+        "other": null
+      },
+      "experience_required": true,
+      "access_to_own_car": false,
+      "driving_license_required": false,
+      "driving_license": null,
+      "occupation": {
+        "concept_id": "ziUj_67V_Yk4",
+        "label": "Data scientist",
+        "legacy_ams_taxonomy_id": null
+      },
+      "occupation_group": {
+        "concept_id": "UXKZ_3zZ_ipB",
+        "label": "Systemanalytiker och IT-arkitekter m.fl.",
+        "legacy_ams_taxonomy_id": "2511"
+      },
+      "occupation_field": {
+        "concept_id": "apaJ_2ja_LuF",
+        "label": "Data/IT",
+        "legacy_ams_taxonomy_id": "3"
+      },
+      "workplace_model": {
+        "concept_id": null,
+        "label": null
+      },
+      "workplace_address": {
+        "municipality": "Uppsala",
+        "municipality_code": null,
+        "municipality_concept_id": null,
+        "region": null,
+        "region_code": null,
+        "region_concept_id": null,
+        "country": "Sverige",
+        "country_code": null,
+        "country_concept_id": null,
+        "street_address": null,
+        "postcode": null,
+        "city": null,
+        "coordinates": null
+      },
+      "workplace_addresses": [],
+      "must_have": {
+        "skills": [],
+        "languages": [],
+        "work_experiences": [],
+        "education": [],
+        "education_level": []
+      },
+      "nice_to_have": {
+        "skills": [],
+        "languages": [],
+        "work_experiences": [
+          {
+            "weight": 5,
+            "concept_id": "ziUj_67V_Yk4",
+            "label": "Data scientist",
+            "legacy_ams_taxonomy_id": null
+          }
+        ],
+        "education": [],
+        "education_level": []
+      },
+      "application_contacts": [
+        {
+          "name": "Anna Exempelsson",
+          "description": null,
+          "email": "anna.exempelsson@example.com",
+          "telephone": "070-123 45 67",
+          "contact_type": null
+        }
+      ],
+      "publication_date": "2026-12-18T08:44:08",
+      "last_publication_date": "2027-01-14T23:59:59",
+      "removed": false,
+      "removed_date": null,
+      "source_type": "VIA_JOBPOSTING",
+      "timestamp": 1797594851680
+    },
+    {
+      "relevance": 0.48822186005149304,
+      "id": "90000003",
+      "external_id": "90000003",
+      "original_id": "90000003",
+      "label": [],
+      "webpage_url": "https://arbetsformedlingen.se/platsbanken/annonser/90000003",
+      "logo_url": null,
+      "headline": "Kock till restaurang",
+      "application_deadline": "2027-01-14T23:59:59",
+      "number_of_vacancies": 1,
+      "description": {
+        "text": "Vi söker en kollega. Kontakta Anna Exempelsson på anna.exempelsson@example.com eller 070-123 45 67. Sista dag 2027-01-31.",
+        "text_formatted": "<p>Vi söker en kollega. Kontakta Anna Exempelsson på anna.exempelsson@example.com eller 070-123 45 67. Sista dag 2027-01-31.</p>",
+        "company_information": null,
+        "needs": null,
+        "requirements": null,
+        "conditions": null
+      },
+      "employment_type": {
+        "concept_id": "PFZr_Syz_cUq",
+        "label": "Vanlig anställning",
+        "legacy_ams_taxonomy_id": "1"
+      },
+      "salary_type": {
+        "concept_id": "oG8G_9cW_nRf",
+        "label": "Fast månads- vecko- eller timlön",
+        "legacy_ams_taxonomy_id": "1"
+      },
+      "salary_description": null,
+      "duration": {
+        "concept_id": "a7uU_j21_mkL",
+        "label": "Tills vidare",
+        "legacy_ams_taxonomy_id": "1"
+      },
+      "working_hours_type": {
+        "concept_id": "6YE1_gAC_R2G",
+        "label": "Heltid",
+        "legacy_ams_taxonomy_id": "1"
+      },
+      "scope_of_work": {
+        "min": 100,
+        "max": 100
+      },
+      "access": null,
+      "employer": {
+        "phone_number": "+46 8 123 456 78",
+        "email": "jobb@example.com",
+        "url": null,
+        "organization_number": "0000000000",
+        "name": "Restaurang Exempel",
+        "workplace": "Restaurang Exempel"
+      },
+      "application_details": {
+        "information": null,
+        "reference": null,
+        "email": "jobb@example.com",
+        "via_af": null,
+        "url": null,
+        "other": null
+      },
+      "experience_required": true,
+      "access_to_own_car": false,
+      "driving_license_required": false,
+      "driving_license": null,
+      "occupation": {
+        "concept_id": "ziUj_67V_Yk4",
+        "label": "Data scientist",
+        "legacy_ams_taxonomy_id": null
+      },
+      "occupation_group": {
+        "concept_id": "UXKZ_3zZ_ipB",
+        "label": "Systemanalytiker och IT-arkitekter m.fl.",
+        "legacy_ams_taxonomy_id": "2511"
+      },
+      "occupation_field": {
+        "concept_id": "apaJ_2ja_LuF",
+        "label": "Data/IT",
+        "legacy_ams_taxonomy_id": "3"
+      },
+      "workplace_model": {
+        "concept_id": null,
+        "label": null
+      },
+      "workplace_address": {
+        "municipality": "Malmö",
+        "municipality_code": null,
+        "municipality_concept_id": null,
+        "region": null,
+        "region_code": null,
+        "region_concept_id": null,
+        "country": "Sverige",
+        "country_code": null,
+        "country_concept_id": null,
+        "street_address": null,
+        "postcode": null,
+        "city": null,
+        "coordinates": null
+      },
+      "workplace_addresses": [],
+      "must_have": {
+        "skills": [],
+        "languages": [],
+        "work_experiences": [],
+        "education": [],
+        "education_level": []
+      },
+      "nice_to_have": {
+        "skills": [],
+        "languages": [],
+        "work_experiences": [
+          {
+            "weight": 5,
+            "concept_id": "ziUj_67V_Yk4",
+            "label": "Data scientist",
+            "legacy_ams_taxonomy_id": null
+          }
+        ],
+        "education": [],
+        "education_level": []
+      },
+      "application_contacts": [
+        {
+          "name": "Anna Exempelsson",
+          "description": null,
+          "email": "anna.exempelsson@example.com",
+          "telephone": "070-123 45 67",
+          "contact_type": null
+        }
+      ],
+      "publication_date": "2026-12-18T08:44:08",
+      "last_publication_date": "2027-01-14T23:59:59",
+      "removed": false,
+      "removed_date": null,
+      "source_type": "VIA_JOBPOSTING",
+      "timestamp": 1797594851680
+    }
+  ]
+}

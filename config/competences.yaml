@@ -1,0 +1,147 @@
+# Dictionnaire des compétences, écrit sans regarder les 100 offres annotées.
+#
+# variantes : termes cherchés en mot entier, sans distinction de casse. Un espace accepte aussi
+#             un tiret. Une étoile finale accepte les terminaisons (« datamodell* »).
+# motifs    : expressions régulières Python, sensibles à la casse, pour les mots ambigus.
+#             {langages} est remplacé par la liste ci-dessous.
+langages: 'Python|SQL|SAS|SPSS|Stata|STATA|Matlab|MATLAB|Julia|Scala|Java|JavaScript|TypeScript|C\+\+|C#|Rust|Kotlin|Bash|Excel'
+
+competences:
+  Langages:
+    Python: {variantes: [python]}
+    SQL: {motifs: ['(?<!\w)(?:SQL|sql|Sql)(?!\w|\s+[Ss]erver)']}
+    R:
+      motifs:
+        - '(?:{langages})\s*,?\s*(?:,|/|;|&|och|and|or|eller|samt)\s*R(?![\w&]|\s?&|[.-]\w)'
+        - '(?<![\w&./-])R\s*,?\s*(?:,|/|;|och|and|or|eller|samt)\s*(?:{langages})(?!\w)'
+        - '[,/(]\s*R(?=\s*[,/)])'
+        - '(?<!\w)(?:i|in|with|med|using)\s+R(?![\w&-]|\s?&|\.\w)'
+        - '(?<!\w)(?:R-programmering|R-kod|R programming|RStudio|Rstudio|Tidyverse|tidyverse)(?!\w)'
+    Java: {variantes: [java]}
+    Scala: {motifs: ['(?<!\w)Scala(?!\w)']}
+    C++: {variantes: [c++]}
+    C#: {variantes: [c#]}
+    C:
+      motifs:
+        - '(?<![\w&./-])C\s*,?\s*(?:,|/|och|and|or|eller)\s*(?:{langages})(?!\w)'
+        - '(?:C\+\+|C#|Python|Java|Rust)\s*,?\s*(?:,|/|och|and|or|eller)\s*C(?![\w+#&.''’-])'
+    .NET: {motifs: ['(?<!\w)(?:\.NET|\.Net|\.net|dotnet)(?!\w)']}
+    Go:
+      variantes: [golang]
+      motifs:
+        - '(?:{langages})\s*,?\s*(?:,|/|och|and|or|eller)\s*Go(?!\w|\s+to|-)'
+        - '(?<![\w-])Go\s*,?\s*(?:,|/|och|and|or|eller)\s*(?:{langages})(?!\w)'
+    Rust: {motifs: ['(?<!\w)Rust(?!\w)']}
+    Julia: {motifs: ['(?:{langages})\s*,?\s*(?:,|/|och|and|or|eller)\s*Julia(?!\w)']}
+    JavaScript: {variantes: [javascript]}
+    TypeScript: {variantes: [typescript]}
+    Shell: {variantes: [bash, shell scripting, shell script*, powershell]}
+    MATLAB: {variantes: [matlab]}
+    SAS:
+      motifs:
+        - '(?:{langages}|Qlik|Tableau|Power BI)\s*,?\s*(?:,|/|och|and|or|eller)\s*SAS(?!\w)'
+        - '(?<!\w)SAS\s*,?\s*(?:,|/|och|and|or|eller)\s*(?:{langages}|R|Qlik|Tableau|Power BI)(?!\w)'
+        - '(?<!\w)SAS[ -](?:Viya|Enterprise|EG|VA|Base|Visual|[Pp]rogram\w*)'
+
+  Bases et plateformes de données:
+    SQL Server: {variantes: [sql server, mssql, ms sql, t-sql, tsql]}
+    PostgreSQL: {variantes: [postgresql, postgres]}
+    MySQL: {variantes: [mysql]}
+    Oracle: {motifs: ['(?<!\w)Oracle(?!\w)']}
+    NoSQL: {variantes: [nosql, mongodb, cosmos db, cosmosdb, cassandra, dynamodb]}
+    Elasticsearch: {variantes: [elasticsearch, opensearch]}
+    Bases graphes: {variantes: [neo4j, graph database*, grafdatabas*, knowledge graph*, kunskapsgraf*]}
+    Bases vectorielles: {variantes: [vector database*, vector store*, vector db, vektordatabas*, pgvector, pinecone, qdrant]}
+    Snowflake: {motifs: ['(?<!\w)(?:Snowflake|SnowFlake|snowflake)(?!\w)']}
+    Databricks: {variantes: [databricks]}
+    Microsoft Fabric:
+      variantes: [microsoft fabric, ms fabric]
+      motifs: ['(?<!\w)(?<!Data )(?<!data )Fabric(?!\w)']
+    BigQuery: {variantes: [bigquery, big query]}
+    Redshift: {variantes: [redshift]}
+    Synapse: {variantes: [synapse]}
+    ClickHouse: {variantes: [clickhouse]}
+    Delta Lake et Iceberg: {variantes: [delta lake, apache iceberg, iceberg]}
+    SAP: {motifs: ['(?<!\w)SAP(?!\w)']}
+
+  Cloud et infrastructure:
+    Azure: {variantes: [azure]}
+    AWS: {variantes: [aws, amazon web services]}
+    Google Cloud: {variantes: [gcp, google cloud*]}
+    Docker: {variantes: [docker*]}
+    Kubernetes: {variantes: [kubernetes, k8s, openshift]}
+    Infrastructure as code: {variantes: [terraform, infrastructure as code, iac, bicep, pulumi, ansible]}
+    CI/CD: {variantes: [ci/cd, ci cd, continuous integration, github actions]}
+    DevOps: {variantes: [devops]}
+    Linux: {variantes: [linux]}
+    Git: {variantes: [git, github, gitlab]}
+    Grafana et Prometheus: {variantes: [grafana, prometheus]}
+
+  Ingénierie des données:
+    Spark:
+      variantes: [apache spark, pyspark, spark sql, spark streaming]
+      motifs: ['(?<!\w)Spark(?!\w|\s+(?:your|you|a|an|the|joy|innovation|curiosity|change|new|ideas|din|ditt|nya)\b)']
+    Kafka: {variantes: [kafka]}
+    Flink: {variantes: [flink]}
+    Hadoop: {variantes: [hadoop, hdfs]}
+    Airflow: {variantes: [airflow]}
+    dbt: {variantes: [dbt]}
+    Data Factory: {variantes: [data factory, adf]}
+    SSIS: {variantes: [ssis, integration services]}
+    ETL et ELT: {variantes: [etl, elt]}
+    Pipelines de données: {variantes: [data pipeline*, datapipeline*, dataflöde*, data flow*]}
+    Données en temps réel: {variantes: [streaming data, data streaming, stream processing, real-time data, realtidsdata, strömmande data, event-driven, eventdriven*]}
+    Modélisation des données: {variantes: [data model*, datamodell*, dimensional model*, dimensionsmodell*, star schema*, stjärnschema*, data vault]}
+    Entrepôt de données: {variantes: [data warehous*, datawarehouse*, datalager*, informationslager*, dwh]}
+    Data lake et lakehouse: {variantes: [data lake*, datalake*, lakehouse*, datasjö*]}
+    Qualité des données: {variantes: [data quality, datakvalitet*]}
+    Gouvernance des données: {variantes: [data governance, datastyrning*, data catalog*, datakatalog*, purview]}
+    API: {motifs: ['(?<!\w)(?:API|API:er|APIer|APIs|Api|api|api:er|apis)(?!\w)', '(?<!\w)RESTful(?!\w)']}
+
+  BI et visualisation:
+    Power BI: {variantes: [power bi, powerbi]}
+    DAX: {motifs: ['(?<!\w)DAX(?!\w)']}
+    Power Query: {variantes: [power query]}
+    Power Platform: {variantes: [power platform, power apps, powerapps, power automate]}
+    Tableau: {motifs: ['(?<!\w)(?:Tableau|tableau)(?!\w)']}
+    Qlik: {variantes: [qlik*]}
+    Looker: {motifs: ['(?<!\w)(?:Looker|LookML)(?!\w)']}
+    SSAS et SSRS: {variantes: [ssas, ssrs, analysis services, reporting services]}
+    Excel:
+      motifs:
+        - '(?<!\w)(?:Excel|EXCEL)(?!\w|\s+(?:at|in|as|when)\b)'
+        - '(?<!\w)(?:[Ww]ord|[Pp]owerpoint|PowerPoint|[Oo]utlook|[Oo]ffice|[Mm]icrosoft|MS)[\s,/&]+(?:och\s+|and\s+)?excel(?!\w)'
+    Visualisation et tableaux de bord: {variantes: [data visualization*, data visualisation*, datavisualisering*, visualisering*, dashboard*]}
+
+  Analyse, statistique et machine learning:
+    Machine learning:
+      variantes: [machine learning, maskininlärning*]
+      motifs: ['(?<!\w)ML(?!\w)']
+    Deep learning: {variantes: [deep learning, djupinlärning*, neural network*, neurala nätverk*]}
+    Vision par ordinateur: {variantes: [computer vision, datorseende, machine vision]}
+    Traitement du langage: {variantes: [nlp, natural language processing, språkteknologi*]}
+    Statistique: {variantes: [statistics, statistical*, statistik*, statistisk*]}
+    Séries temporelles et prévision: {variantes: [time series, tidsserie*, forecasting, prognosmodell*, prognostisering]}
+    Tests A/B: {variantes: [a/b test*, ab test*, a/b-test*]}
+    MLOps: {variantes: [mlops, llmops, mlflow, kubeflow]}
+    PyTorch: {variantes: [pytorch]}
+    TensorFlow et Keras: {variantes: [tensorflow, keras]}
+    scikit-learn: {variantes: [scikit-learn, scikit learn, sklearn]}
+    pandas et NumPy: {variantes: [pandas, numpy, polars]}
+    Gradient boosting: {variantes: [xgboost, lightgbm, catboost]}
+    SageMaker: {variantes: [sagemaker]}
+    Vertex AI: {variantes: [vertex ai]}
+
+  IA générative:
+    IA générative: {variantes: [generative ai, generativ ai, generativa ai*, genai, gen ai]}
+    LLM: {variantes: [llm, llms, llm:er, large language model*, språkmodell*]}
+    RAG:
+      variantes: [retrieval augmented generation]
+      motifs: ['(?<!\w)RAG(?!\w)']
+    Agents IA: {variantes: [ai agent*, agentic*, agentbaserad*, multi agent*]}
+    Prompt engineering: {variantes: [prompt engineering, prompting, promptning, prompt design]}
+    LangChain et LlamaIndex: {variantes: [langchain, langgraph, llamaindex]}
+    Hugging Face: {variantes: [hugging face, huggingface]}
+
+  Méthodes de travail:
+    Agile et Scrum: {variantes: [agile, agil, agila, agilt, scrum, kanban]}

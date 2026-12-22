@@ -1,0 +1,22 @@
+# Data and secrets: never in Git
+data/
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+dist/
+*.egg-info/
+
+# Local DuckDB files
+*.duckdb
+*.duckdb.wal
+
+# Streamlit agent skills: links to the local environment
+.agents/skills/developing-with-streamlit
+.claude/skills/developing-with-streamlit

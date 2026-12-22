@@ -1,0 +1,30 @@
+# Familles de métiers, déduites du titre seul. La première règle qui correspond gagne.
+# Motifs RE2 (DuckDB), sans distinction de casse. Une offre sans famille est écartée.
+exclusions:
+  - 'data ?cent(er|re)|datahall'
+
+familles:
+  - id: recherche
+    libelle: Recherche et enseignement en IA
+    motif: '(doktorand|\bphd\b|postdo|lektor|forskningsa).*(maskininl|machine learning|artificial intelligence|artificiell intelligens|\bai\b|\bai4|data scien)'
+  - id: data_scientist
+    libelle: Data scientist
+    motif: 'data scien'
+  - id: data_engineer
+    libelle: Data engineer
+    motif: '\bdata[\w &/]* engineer|dataingenjör|data ?warehouse|databricks|data- och ai-utvecklare'
+  - id: data_analyst
+    libelle: Data analyst
+    motif: '\bdata[\w &/]* analyst|dataanaly'
+  - id: architecture
+    libelle: Architecture et gouvernance des données
+    motif: '\bdata[\w &/]* (architect|arkitekt|steward|governance|management|manager|migration|platform)|data ?arkitekt|data steward|masterdata|datakonsult|dataspecialist'
+  - id: ingenieur_ia
+    libelle: Ingénierie IA et machine learning
+    motif: 'machine learning|maskininl|\bml\b|mlops|\bllm|\bai\b.*(engineer\b|developer|architect|scientist|applikationsexpert)|\bai[- ](och automations)?utvecklare|(systemutvecklare|mjukvaruutvecklare|software|arkitekt).*\bai\b'
+  - id: bi
+    libelle: BI et analytics
+    motif: '\bbi\b|business intelligence|analytics (engineer|architect)|(data|insight|performance|strategy) (&|and) analytics|performance analytics'
+  - id: autre_ia
+    libelle: Autres métiers de l'IA
+    motif: '\bai\b|artificial intelligence|artificiell intelligens|computer vision'

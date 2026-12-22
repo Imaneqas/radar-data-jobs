@@ -1,0 +1,20 @@
+# Recherches envoyées à chaque source. Les guillemets demandent l'expression exacte.
+# Retirer un terme ferait passer pour disparues les offres trouvées par lui seul.
+jobtech:
+  - '"data scientist"'
+  - '"data science"'
+  - '"data engineer"'
+  - 'dataingenjör'
+  - '"data analyst"'
+  - 'dataanalytiker'
+  - '"analytics engineer"'
+  - '"machine learning"'
+  - 'maskininlärning'
+  - 'MLOps'
+  - '"AI engineer"'
+  - '"AI-utvecklare"'
+  - '"business intelligence"'
+  - '"BI-utvecklare"'
+  - '"power bi"'
+  - '"data architect"'
+  - 'dataarkitekt'
